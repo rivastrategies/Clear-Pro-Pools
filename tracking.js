@@ -38,7 +38,9 @@
       // Fixed event names and parameters: never send form values or mailto URLs.
       if (!started || choice !== 'granted' || sent[name] || !/^(generate_lead|email_request_prepared|email_request_open)$/.test(name)) return;
       sent[name] = true;
-      gtag('event', name, {
+      // Explicit QA submissions must never become production lead conversions.
+      var eventName = test ? 'cpp_form_test' : name;
+      gtag('event', eventName, {
         send_to: 'G-MZHY57J14G',
         form_id: 'service-request',
         lead_method: name === 'generate_lead' ? 'formspree' : 'direct_email',
