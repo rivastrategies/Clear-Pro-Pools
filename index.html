@@ -1102,6 +1102,25 @@
       }
     }
   </style>
+<script>
+/* Metricool website analytics */
+(function () {
+  'use strict';
+  if (!(window.location.hostname === "clearpropools.com" || window.location.hostname === "www.clearpropools.com")) return;
+  var path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  var hash = "5b80ceb80ae8fb7e2038255cd29941dc";
+
+  if (!hash || window.__rivaMetricoolLoaded) return;
+  window.__rivaMetricoolLoaded = true;
+  var script = document.createElement('script');
+  script.src = 'https://tracker.metricool.com/resources/be.js';
+  script.async = true;
+  script.onload = function () {
+    if (window.beTracker) window.beTracker.t({ hash: hash });
+  };
+  document.head.appendChild(script);
+})();
+</script>
 </head>
 <body>
 
