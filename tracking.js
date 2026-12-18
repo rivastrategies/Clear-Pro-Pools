@@ -124,13 +124,27 @@
   }
   var panel;
   var opener = null;
+  function syncBannerSpace() {
+    if (!document.body) return;
+    if (!panel || panel.hidden) {
+      document.body.style.paddingBottom = '';
+      return;
+    }
+    document.body.style.paddingBottom = (panel.offsetHeight + 28) + 'px';
+  }
   window.cppPrivacy = {
-    open: function () { if (panel) { panel.hidden = false; panel.querySelector('h2').focus(); } },
+    open: function () {
+      if (!panel) return;
+      panel.hidden = false;
+      syncBannerSpace();
+      panel.querySelector('h2').focus();
+    },
     choose: function (value) {
       if (value !== 'granted' && value !== 'denied') return;
       choice = privacySignal ? 'denied' : value;
       try { localStorage.setItem(consentKey, JSON.stringify({ choice: choice, at: Date.now() })); } catch (_) {}
       if (panel) panel.hidden = true;
+      syncBannerSpace();
       if (choice === 'granted') { start(); return; }
       clearMeasurementStorage();
       var metricool = document.getElementById('cpp-metricool');
@@ -174,6 +188,7 @@
       if (event.key !== 'Escape' || panel.hidden) return;
       event.preventDefault();
       panel.hidden = true;
+      syncBannerSpace();
       if (opener && typeof opener.focus === 'function') opener.focus();
     });
     panel.querySelectorAll('[data-choice]').forEach(function (button) {
@@ -185,5 +200,7 @@
         window.cppPrivacy.open();
       });
     });
+    syncBannerSpace();
+    window.addEventListener('resize', syncBannerSpace);
   });
 })();
