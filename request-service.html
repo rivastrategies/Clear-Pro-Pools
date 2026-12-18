@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.callrail.com https://js.callrail.com; connect-src https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com/g/collect https://www.google.com/measurement/conversion https://stats.g.doubleclick.net/g/collect https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com; form-action https://formspree.io; base-uri 'none'">
-  <script src="/tracking.js?v=20261116-qa"></script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com https://tracker.metricool.com; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.callrail.com https://js.callrail.com https://tracker.metricool.com; connect-src https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com/g/collect https://www.google.com/measurement/conversion https://stats.g.doubleclick.net/g/collect https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com; form-action https://formspree.io; base-uri 'none'">
+  <script src="/tracking.js?v=20261217-consent"></script>
   <title>Request Pool Service | Clear Pro Pools</title>
   <meta name="description" content="Request weekly pool service, green-to-clean service, or equipment repair from Clear Pro Pools. Send a service request to our local team.">
   <link rel="canonical" href="https://clearpropools.com/request-service.html">
   <style>
     :root{--navy:#19386f;--deep:#11284f;--gold:#efb13f;--ink:#182b45;--muted:#5c6878;--line:#dce3eb;--wash:#f5f7fa}
-    *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}a{color:inherit}button,input,textarea{font:inherit}button,a,input,textarea{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}
+    *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.5}a{color:inherit}button,input,textarea{font:inherit}button,a,input,textarea{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}.skip-link{position:absolute;left:12px;top:0;z-index:10002;padding:12px 16px;background:#11284f;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;transform:translateY(-120%)}.skip-link:focus{transform:translateY(12px);outline:3px solid var(--gold);outline-offset:3px}main:focus{outline:3px solid var(--gold);outline-offset:4px}#main-content{scroll-margin-top:16px}
     .review-bar{padding:8px 20px;background:var(--deep);color:#fff;text-align:center;font-size:12px;letter-spacing:.035em}.review-bar strong{color:#f8d27f;font-weight:700}.shell{max-width:1180px;margin:auto;padding:0 32px}
     header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{min-height:94px;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{position:relative;display:block;width:175px;height:74px;overflow:hidden;flex-shrink:0}.brand img{position:absolute;width:210px;height:210px;max-width:none;left:-21px;top:-69px}.header-contact{text-align:right;font-size:12px;color:var(--muted)}.header-contact a{display:block;color:var(--navy);font-size:17px;font-weight:700;text-decoration:none;margin-top:3px}
     main{padding:50px 0 45px}.layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:52px;align-items:start}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--navy);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";width:23px;height:3px;background:var(--gold)}h1{font-size:clamp(38px,4.2vw,54px);line-height:1.08;letter-spacing:-.045em;color:var(--deep);margin:17px 0 19px;font-weight:750}.intro{font-size:16px;line-height:1.7;max-width:400px;color:var(--muted);margin:0 0 27px}.photo{margin:0;border-radius:17px;overflow:hidden;background:var(--deep)}.photo img{display:block;width:100%;height:220px;object-fit:cover}.photo figcaption{font-size:11px;color:#e0e8f5;padding:10px 15px;letter-spacing:.02em}
@@ -26,17 +26,18 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
   <header><div class="shell header-inner">
     <a class="brand" href="https://clearpropools.com/" aria-label="Clear Pro Pools home"><img src="/images/clearprologo.png" alt="Clear Pro Pools"></a>
-    <div class="header-contact">Prefer to talk?<a href="tel:+12818245239">(281) 824-5239</a></div>
+    <nav class="header-contact" aria-label="Header">Prefer to talk?<a href="tel:+12818245239">(281) 824-5239</a></nav>
   </div></header>
-  <main><div class="shell layout">
+  <main id="main-content" tabindex="-1"><div class="shell layout">
     <section class="intro-panel" aria-labelledby="page-title">
       <div class="eyebrow">Request pool service</div>
-      <h1 id="page-title">A clean pool<br>starts here.</h1>
+      <h1 id="page-title">A Clean Pool<br>Starts Here.</h1>
       <p class="intro">Weekly care, a fresh start, or a repair. Tell us what your pool needs, and we’ll help you take the next step.</p>
       <figure class="photo"><img src="/images/658144539_122103582302914328_5135950807645714538_n.jpg" alt="A clear backyard pool and spa maintained by Clear Pro Pools"><figcaption>Local pool care. Clear answers.</figcaption></figure>
-      <div class="next"><h2>What happens next?</h2><ol>
+      <div class="next"><h2>What Happens Next?</h2><ol>
         <li><span class="step">1</span><span><strong>Tell us a little about your pool.</strong><br>Choose a service and leave your contact details.</span></li>
         <li><span class="step">2</span><span><strong>Send your request.</strong><br>Clear Pro Pools will follow up about your needs and availability.</span></li>
       </ol></div>
@@ -44,7 +45,7 @@
     </section>
     <section class="form-card" aria-labelledby="form-title">
       <div id="form-view">
-        <h2 id="form-title">Tell us about your pool.</h2>
+        <h2 id="form-title">Tell Us About Your Pool.</h2>
         <p class="form-intro">Send your request directly to Clear Pro Pools. No email app needed.</p>
         <p class="required-note">All fields are required unless marked optional.</p>
         <form id="service-request" action="https://formspree.io/f/xkjjzawn" method="POST" aria-describedby="privacy" data-cr-no-capture>
@@ -65,7 +66,7 @@
             <label><input type="radio" name="contact_preference" value="Phone call" checked>Phone call</label><label><input type="radio" name="contact_preference" value="Text message">Text message</label>
           </div></fieldset>
           <div class="field"><label for="message">Anything else we should know? <span class="optional">(optional)</span></label><textarea id="message" name="message" maxlength="3000" placeholder="Tell us what’s going on with your pool."></textarea></div>
-          <p class="privacy" id="privacy">Your details are sent securely through Formspree to Clear Pro Pools so we can respond to your request. Please don’t include payment information. <a href="/privacy.html">Privacy notice</a>.</p>
+          <p class="privacy" id="privacy">Your details are sent securely through Formspree to Clear Pro Pools so we can respond to your request. Please don’t include payment information. <a href="/privacy.html">Privacy Policy</a>.</p>
           <p id="form-status" class="preview-note" role="alert" tabindex="-1" hidden></p>
           <button class="submit" id="send-request" type="submit" style="margin-top:19px">Send service request<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
           <p class="request-note">This starts a service request. Clear Pro Pools will confirm availability and next steps; no appointment is booked here.</p>
@@ -74,15 +75,15 @@
         </form>
         <noscript><p class="preview-note">To request service, email <a href="mailto:clearpropoolsllc@gmail.com">clearpropoolsllc@gmail.com</a> with your name, phone number, ZIP code, and the service you need.</p></noscript>
       </div>
-      <div class="confirmation" id="success" hidden>
+      <div class="confirmation" id="success" role="status" hidden>
         <div class="success-icon" aria-hidden="true">✓</div>
-        <h2 id="success-heading" tabindex="-1">Your request has been received.</h2>
+        <h2 id="success-heading" tabindex="-1">Your Request Has Been Received.</h2>
         <p>Thank you. Clear Pro Pools will follow up about your pool’s needs and service availability. This is a service request, not a confirmed appointment.</p>
-        <a class="back" href="/">Back to home</a>
+        <a class="back" href="/">Back To Home</a>
       </div>
       <div class="confirmation" id="confirmation" hidden>
         <div class="success-icon" aria-hidden="true">✉</div>
-        <h2 id="confirmation-heading" tabindex="-1">Your email is ready.</h2>
+        <h2 id="confirmation-heading" tabindex="-1">Your Email Is Ready.</h2>
         <p>Open your email app to review and send your request to <strong style="overflow-wrap:anywhere">clearpropoolsllc@gmail.com</strong>.</p>
         <p class="preview-note" role="status">Your request has not been sent. Choose “Open email app,” then press Send in your email app.</p>
         <dl class="summary"><div><dt>Service requested</dt><dd id="summary-service"></dd></div><div><dt>Preferred follow-up</dt><dd id="summary-contact"></dd></div><div><dt>Service area</dt><dd id="summary-zip"></dd></div></dl>
@@ -92,7 +93,7 @@
       </div>
     </section>
   </div></main>
-  <footer><div class="shell footer-inner"><p>Clear Pro Pools LLC · Santa Fe, Texas</p><p><a href="/privacy.html">Privacy notice</a> · <button class="cpp-privacy-settings" type="button" data-privacy-settings>Privacy settings</button></p><p>Built by <a href="https://rivastrategies.com/" target="_blank" rel="nofollow noopener noreferrer">Riva</a></p></div></footer>
+  <footer><div class="shell footer-inner"><p>Clear Pro Pools LLC · Santa Fe, Texas</p><nav aria-label="Legal"><p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms Of Service</a> · <a href="/accessibility/">Accessibility Statement</a> · <button class="cpp-privacy-settings" type="button" data-privacy-settings>Cookie/Privacy Settings</button></p></nav><p>Built by <a href="https://rivastrategies.com/" target="_blank" rel="nofollow noopener noreferrer">Riva</a></p></div></footer>
   <script src="/service-request.js?v=20261107-form"></script>
 </body>
 </html>
