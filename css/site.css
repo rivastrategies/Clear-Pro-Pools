@@ -997,8 +997,7 @@
     }
 
     .content-card,
-    .local-card,
-    .placeholder-card {
+    .local-card {
       padding: 24px;
     }
 
@@ -1011,20 +1010,6 @@
       display: grid;
       gap: 18px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .placeholder-card {
-      border-style: dashed;
-      background: #fff8e8;
-      border-color: #e0c27a;
-    }
-
-    .placeholder-card p,
-    .placeholder-note {
-      margin: 0;
-      color: #5a4310;
-      font-weight: 700;
-      line-height: 1.6;
     }
 
     .related-list,
