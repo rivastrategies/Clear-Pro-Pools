@@ -127,7 +127,7 @@
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "5.0",
-            "reviewCount": "48"
+            "reviewCount": "50"
           },
           "review": [
             {
@@ -405,6 +405,16 @@
       gap: 10px;
       flex-wrap: wrap;
       justify-content: end;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--navy);
+      font-weight: 800;
     }
 
     .brand {
@@ -1056,6 +1066,21 @@
       line-height: 1.6;
     }
 
+    .footer-site-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      width: 100%;
+    }
+
+    .footer-site-links a,
+    .section-head a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .area-grid,
@@ -1078,6 +1103,12 @@
       }
     }
 
+    @media (min-width: 961px) {
+      .topbar-actions {
+        flex-wrap: nowrap;
+      }
+    }
+
     @media (max-width: 720px) {
       .topbar {
         position: static;
@@ -1091,6 +1122,11 @@
       .topbar-actions {
         width: 100%;
         justify-content: stretch;
+      }
+
+      .nav-link {
+        width: auto;
+        flex: 1 1 auto;
       }
 
       .brand {
@@ -1161,6 +1197,7 @@
         </span>
       </a>
       <nav class="topbar-actions" aria-label="Header">
+        <a class="nav-link" href="/reviews/">Reviews</a>
         <a class="phone-chip" href="tel:2818245239">Call (281) 824-5239</a>
         <a class="social-chip" href="https://www.facebook.com/people/Clear-Pro-Pools-LLC/61577429867396/?mibextid=wwXIfr&amp;rdid=HbuE8tIOWXSVNQiq&amp;share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18KHq5VKU8%2F%3Fmibextid%3DwwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
       </nav>
@@ -1270,6 +1307,7 @@
         <div class="section-head">
           <div>
             <h2>Google Reviews</h2>
+            <p><a href="/reviews/">Read All Reviews</a></p>
           </div>
         </div>
         <div class="reviews-grid">
@@ -1416,6 +1454,10 @@
       <div class="footer-card">
         <p>Clear Pro Pools LLC | Pool Cleaning &amp; Repair, Weekly Pool Service, Green to Clean, Equipment Repair | Santa Fe, League City, Dickinson, Alvin, Friendswood</p>
         <a class="phone-chip" href="tel:2818245239">(281) 824-5239</a>
+        <nav class="footer-site-links" aria-label="Site">
+          <a href="/reviews/">Reviews</a>
+          <a href="/request-service.html">Request Service</a>
+        </nav>
         <nav aria-label="Legal"><p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms Of Service</a> · <a href="/accessibility/">Accessibility Statement</a> · <button class="cpp-privacy-settings" type="button" data-privacy-settings>Cookie/Privacy Settings</button></p></nav>
         <p class="riva-credit">Built by <a href="https://rivastrategies.com/" rel="nofollow">Riva</a></p>
       </div>
