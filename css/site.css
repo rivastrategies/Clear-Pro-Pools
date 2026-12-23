@@ -504,6 +504,13 @@
       color: var(--muted);
     }
 
+    .section-head a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .services-grid,
     .reviews-grid,
     .proof-grid,
@@ -1053,6 +1060,12 @@
     @media (max-width: 960px) {
       .two-col {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 961px) {
+      .topbar-actions {
+        flex-wrap: nowrap;
       }
     }
 
