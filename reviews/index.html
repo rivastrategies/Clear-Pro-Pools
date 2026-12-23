@@ -1009,8 +1009,9 @@
       gap: 8px;
     }
 
-    .rating-score {
+    .hero .rating-score {
       margin: 0;
+      max-width: none;
       font-size: clamp(2.4rem, 5vw, 3.4rem);
       line-height: 1;
       letter-spacing: -0.04em;
@@ -1018,18 +1019,26 @@
       font-weight: 800;
     }
 
-    .rating-count,
-    .rating-asof {
+    .hero .rating-count,
+    .hero .rating-asof {
       margin: 0;
+      max-width: none;
       color: rgba(255, 255, 255, 0.88);
       line-height: 1.5;
+      font-size: 1.02rem;
     }
 
-    .rating-stars {
+    .hero .rating-stars {
       margin: 0;
+      max-width: none;
       color: var(--gold-soft);
       font-weight: 800;
       letter-spacing: 0.08em;
+      font-size: 0.95rem;
+    }
+
+    .review-card .stars {
+      color: var(--navy-deep);
     }
 
     .reviews-note {
@@ -1038,12 +1047,6 @@
       line-height: 1.6;
     }
 
-    .review-card .review-meta {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
 
     .footer-site-links {
       display: flex;
@@ -1060,6 +1063,12 @@
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+
+    @media (min-width: 961px) {
+      .topbar-actions {
+        flex-wrap: nowrap;
+      }
     }
 
     @media (max-width: 720px) {
@@ -1174,25 +1183,21 @@
             <div class="stars">Five-Star Review</div>
             <p>"We moved into a house where Jonathan and his team at Clear Pro Pools LLC were already servicing the pool, and we plan to keep them for all our pool cleaning, maintenance, and repair needs for the foreseeable future. Since moving in, they have consistently kept our pool and hot tub crystal clear, sanitary, and safe for my kids. Because our property operates on a water well, managing well water treatments for swimming pools is a constant challenge. Jonathan and his team expertly handle heavy metals, high alkalinity, and high pH, always keeping our water chemistry dialed in within proper parameters. Whenever we've had questions or equipment issues, Jonathan's technical expertise shines—he has thoroughly diagnosed and repaired our Jandy equipment system with ease. We've also trusted them for major projects, including an upcoming pool acid wash to drain, refresh the plaster, and perform a complete chemical startup. If you need reliable pool maintenance, green-to-clean services, or specialized well water balancing, Clear Pro Pools is the absolute best in the area!"</p>
             <strong>Jeff Hankamer</strong>
-            <span class="review-meta">Google Review, a month ago</span>
           </article>
           <article class="card review-card">
             <div class="stars">Five-Star Review</div>
             <p>"I maintained my pool by myself for quite some time and started to have some difficulties. So I called Jonathan over at Clear Pro Pools LLC and had him come out to troubleshoot our issue. After talking to him and hearing his knowledge and expertise in pool cleaning, weekly maintenance, and equipment repair, we decided to hire his company to get our pool properly balanced. We found during his inspection that our pump was operating incorrectly based on the design of the plumbing for the pool. Jonathan corrected that issue on the spot and noticed that we had a failure in our filter. Jonathan then removed and replaced our cartridge filter and installed a DE filter with multi-port and plumbed everything per spec of the manufacturer. Jonathan has provided service for us for over three years now and we are very happy with the service he's provided. He has been attentive and quick to respond to our needs if anything came up. He's also flexible if we have something like a party or a wedding in our backyard and will make sure the pool is spotless before our event."</p>
             <strong>carolyn bloomer</strong>
-            <span class="review-meta">Google Review, a month ago</span>
           </article>
           <article class="card review-card">
             <div class="stars">Five-Star Review</div>
             <p>"We started having trouble with a pool pump I had previously installed, so we called Clear Pro Pools to troubleshoot the issue. Jonathan first checked on the age of the pump and encouraged us to contact the manufacturer to see if it could be covered under warranty. When that didn't pan out, Jonathan came out to confirm the diagnosis and took the time to inspect our entire equipment pad with us. He set us up with a brand-new pump, handled the installation, and double-checked all of our programming—getting everything wrapped up quickly right before Thanksgiving. Now we have a solid warranty on our pump and a reliable team we can call whenever we need anything. Thank you Jonathan"</p>
             <strong>Ray Grimes</strong>
-            <span class="review-meta">Google Review, 2 weeks ago</span>
           </article>
           <article class="card review-card">
             <div class="stars">Five-Star Review</div>
             <p>"We called Jonathan out after having another contractor work on our pool because we were having continuous difficulties keeping it clear. Jonathan came in, ran a full diagnostic panel on the water chemistry, and inspected our entire equipment pad. He explained to us in great detail why what we were sold by the previous contractor wasn't an appropriate fit for our pool layout—pointing out that our pump was severely undersized and that we had no proper means of chlorination. We opted to upgrade our filter to a larger model and installed a Hayward TriStar 2.7 total horsepower variable speed pump, which completely transformed our system's efficiency. Ever since then—three years ago—Jonathan and Clear Pro Pools LLC have taken exceptional care of our pool, ensuring everything stays in tip-top shape week in and week out. When some tree roots broke a pipe underground, Jonathan came right out, efficiently diagnosed and dug a shallow hole to locate the leak, and we repaired it immediately. His knowledge and expertise in pool cleaning, weekly maintenance, equipment repair, and leak detection are unmatched. We strongly suggest Jonathan and Clear Pro Pools LLC for any and all equipment repair, pool remodeling, leak detection, and weekly pool maintenance."</p>
             <strong>Russell Fiedler</strong>
-            <span class="review-meta">Google Review, a month ago</span>
           </article>
         </div>
       </div>
