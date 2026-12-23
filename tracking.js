@@ -50,7 +50,7 @@
     }
   };
   window.gtag = window.gtag || gtag;
-  // Basic consent: no Google, CallRail, or Metricool request is made before an affirmative choice.
+  // Basic consent: no Google, CallRail, Metricool, or Meta Pixel request is made before an affirmative choice.
   // Queue defaults before GTM. Personalized advertising always remains denied.
   gtag('consent', 'default', {
     analytics_storage: 'denied', ad_storage: 'denied',
@@ -88,6 +88,31 @@
     ready(loadCallRail);
   }
   loadMetricool();
+  loadMetaPixel();
+  }
+  function loadMetaPixel() {
+    // Meta Pixel loads only from start(), after explicit Accept. No noscript image fallback.
+    if (!enabled || started !== true || choice !== 'granted' || privacySignal) return;
+    if (window.__cppMetaPixelLoaded || document.getElementById('cpp-meta-pixel')) return;
+    window.__cppMetaPixelLoaded = true;
+    if (!window.fbq) {
+      var fbq = function () {
+        fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+      };
+      window.fbq = fbq;
+      if (!window._fbq) window._fbq = fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      fbq.queue = [];
+    }
+    var script = document.createElement('script');
+    script.id = 'cpp-meta-pixel';
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+    window.fbq('init', '1157010690445604');
+    window.fbq('track', 'PageView');
   }
   function loadMetricool() {
     // Same production host check as the former unconditional snippet. Consent is already required by start().
@@ -108,7 +133,7 @@
     // Remove only measurement identifiers belonging to this website.
     document.cookie.split(';').forEach(function (cookie) {
       var name = cookie.split('=')[0].trim();
-      if (!/^(_ga(?:_|$)|_gid$|_gat|_gcl_|calltrk[_-])/.test(name)) return;
+      if (!/^(_ga(?:_|$)|_gid$|_gat|_gcl_|calltrk[_-]|_fbp$|_fbc$)/.test(name)) return;
       ['', location.hostname, '.' + location.hostname, 'clearpropools.com', '.clearpropools.com'].forEach(function (domain) {
         document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax' + (domain ? '; domain=' + domain : '');
       });
@@ -149,6 +174,8 @@
       clearMeasurementStorage();
       var metricool = document.getElementById('cpp-metricool');
       if (metricool) metricool.remove();
+      var metaPixel = document.getElementById('cpp-meta-pixel');
+      if (metaPixel) metaPixel.remove();
       if (started) {
         window['ga-disable-G-MZHY57J14G'] = true;
         gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
@@ -180,7 +207,7 @@
     panel.setAttribute('aria-labelledby', 'cpp-privacy-title');
     panel.setAttribute('aria-describedby', 'cpp-privacy-copy');
     panel.hidden = choice !== null;
-    panel.innerHTML = '<h2 id="cpp-privacy-title" tabindex="-1">Your Privacy Choices</h2><p id="cpp-privacy-copy">Allow Google Tag Manager, Google Analytics 4, CallRail, and Metricool to measure website visits, calls, and ad results? Google Analytics 4 and CallRail can use cookies and similar tools and can link your website visit to a call and its marketing source. Metricool does not set a cookie. Calling and requesting service work either way. <a href="/privacy.html">Privacy Policy</a>.</p>' +
+    panel.innerHTML = '<h2 id="cpp-privacy-title" tabindex="-1">Your Privacy Choices</h2><p id="cpp-privacy-copy">Allow Google Tag Manager, Google Analytics 4, CallRail, Metricool, and Meta Pixel to measure website visits, calls, and ad results? Google Analytics 4, CallRail, and Meta Pixel can use cookies and similar tools and can link your website visit to a call and its marketing source. Metricool does not set a cookie. Calling and requesting service work either way. <a href="/privacy.html">Privacy Policy</a>.</p>' +
       (privacySignal ? '<p>Your browser\'s Global Privacy Control signal is on. Optional measurement is disabled.</p>' : '') +
       '<div class="choices"><button type="button" class="cpp-choice" data-choice="denied">Decline</button><button type="button" class="cpp-choice" data-choice="granted"' + (privacySignal ? ' disabled aria-disabled="true"' : '') + '>Accept</button></div><p style="font-size:12px;margin:12px 0 0">You can change this in Cookie/Privacy Settings. Declining after accepting reloads this page; copy any unsent request first.</p>';
     document.body.appendChild(panel);
