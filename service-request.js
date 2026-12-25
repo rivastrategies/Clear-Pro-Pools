@@ -23,8 +23,10 @@
     const values = new FormData(form);
     // Keep the optional email field absent when empty so Reply-to remains valid.
     if (!String(values.get('email') || '').trim()) values.delete('email');
-    values.set('_subject', window.cppTracking && window.cppTracking.test ? 'Riva tracking test — please disregard' : 'Clear Pro Pools — new service request');
-    if (window.cppTracking && window.cppTracking.test) values.set('submission_type', 'TEST — exclude from lead totals; do not contact');
+    values.set('_subject', window.cppTracking && window.cppTracking.test ? 'Riva tracking test: please disregard' : 'Clear Pro Pools: new service request');
+    if (window.cppTracking && window.cppTracking.test) values.set('submission_type', 'TEST: exclude from lead totals; do not contact');
+    var campaignField = document.getElementById('campaign-id');
+    if (campaignField && campaignField.value) values.set('campaign_id', campaignField.value);
     values.set('request_page', '/request-service.html');
     sending = true;
     submit.disabled = true;
@@ -64,10 +66,11 @@
       'Hello Clear Pro Pools,', '', 'I would like to request pool service.', '',
       'Service: ' + values.get('service'), 'Name: ' + values.get('name'),
       'Phone: ' + values.get('phone'), 'Email: ' + (values.get('email') || 'Not provided'),
-      'Pool ZIP code: ' + values.get('service_zip'), 'Preferred follow-up: ' + values.get('contact_preference'), '',
+      'Pool ZIP code: ' + values.get('service_zip'), 'Preferred follow-up: ' + values.get('contact_preference'),
+      'Campaign ID: ' + (values.get('campaign_id') || 'Not provided'), '',
       'Additional details:', values.get('message') || 'None provided'
     ].join('\r\n');
-    document.getElementById('email-draft').href = 'mailto:clearpropoolsllc@gmail.com?subject=' + encodeURIComponent('Pool service request — ' + values.get('service')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('email-draft').href = 'mailto:clearpropoolsllc@gmail.com?subject=' + encodeURIComponent('Pool service request: ' + values.get('service')) + '&body=' + encodeURIComponent(body);
     document.getElementById('summary-service').textContent = values.get('service');
     document.getElementById('summary-contact').textContent = values.get('contact_preference') + ' · ' + values.get('phone');
     document.getElementById('summary-zip').textContent = 'ZIP ' + values.get('service_zip');

@@ -40,13 +40,22 @@
       sent[name] = true;
       // Explicit QA submissions must never become production lead conversions.
       var eventName = test ? 'cpp_form_test' : name;
-      gtag('event', eventName, {
+      var campaignId = '';
+      try {
+        campaignId = window.cppCampaign && typeof window.cppCampaign.current === 'function' ? window.cppCampaign.current() : '';
+      } catch (_) {}
+      var payload = {
         send_to: 'G-MZHY57J14G',
         form_id: 'service-request',
         lead_method: name === 'generate_lead' ? 'formspree' : 'direct_email',
-        submission_confirmed: name === 'generate_lead' ? 'true' : 'false',
-        ...(test ? { debug_mode: true } : {})
-      });
+        submission_confirmed: name === 'generate_lead' ? 'true' : 'false'
+      };
+      if (campaignId) payload.campaign_id = campaignId;
+      if (test) payload.debug_mode = true;
+      gtag('event', eventName, payload);
+      if (!test && name === 'generate_lead' && typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', campaignId ? { campaign_id: campaignId } : {});
+      }
     }
   };
   window.gtag = window.gtag || gtag;

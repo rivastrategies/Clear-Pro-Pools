@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com https://tracker.metricool.com https://www.facebook.com https://facebook.com; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.callrail.com https://js.callrail.com https://tracker.metricool.com https://connect.facebook.net; connect-src https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com/g/collect https://www.google.com/measurement/conversion https://stats.g.doubleclick.net/g/collect https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com https://www.facebook.com https://connect.facebook.net; form-action https://formspree.io; base-uri 'none'">
-  <script src="/tracking.js?v=20261217-consent"></script>
+  <script src="/tracking.js?v=20261225-campaign"></script>
+  <script src="/campaign.js?v=20261225-campaign"></script>
   <title>Request Pool Service | Clear Pro Pools</title>
   <meta name="description" content="Request weekly pool service, green-to-clean service, or equipment repair from Clear Pro Pools. Send a service request to our local team.">
   <link rel="canonical" href="https://clearpropools.com/request-service.html">
@@ -59,6 +60,7 @@
         <p class="required-note">All fields are required unless marked optional.</p>
         <form id="service-request" action="https://formspree.io/f/xkjjzawn" method="POST" aria-describedby="privacy" data-cr-no-capture>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+          <input type="hidden" id="campaign-id" name="campaign_id" value="">
           <fieldset><legend>What can we help with?</legend><div class="services">
             <label class="service"><input type="radio" name="service" value="Weekly pool service" required><span>Weekly pool service</span></label>
             <label class="service"><input type="radio" name="service" value="Green-to-clean"><span>Green-to-clean</span></label>
@@ -102,17 +104,29 @@
       </div>
     </section>
   </div></main>
-  <footer><div class="shell footer-inner"><p>Clear Pro Pools LLC · Santa Fe, Texas</p><nav aria-label="Site"><p><a href="/">Home</a> · <a href="/reviews/">Reviews</a> · <a href="/pool-remodeling/">Pool Remodeling</a> · <a href="/request-service.html">Request Service</a></p></nav><nav aria-label="Legal"><p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms Of Service</a> · <a href="/accessibility/">Accessibility Statement</a> · <button class="cpp-privacy-settings" type="button" data-privacy-settings>Cookie/Privacy Settings</button></p></nav><p>Built by <a href="https://rivastrategies.com/" target="_blank" rel="nofollow noopener noreferrer">Riva</a></p></div></footer>
-  <script src="/service-request.js?v=20261107-form"></script>
+  <footer><div class="shell footer-inner"><p>Clear Pro Pools LLC · Santa Fe, Texas</p><nav aria-label="Site"><p><a href="/">Home</a> · <a href="/reviews/">Reviews</a> · <a href="/pool-remodeling/">Pool Remodeling</a> · <a href="/pool-service-calculator/">Calculator</a> · <a href="/request-service.html">Request Service</a></p></nav><nav aria-label="Legal"><p><a href="/privacy.html">Privacy Policy</a> · <a href="/terms/">Terms Of Service</a> · <a href="/accessibility/">Accessibility Statement</a> · <button class="cpp-privacy-settings" type="button" data-privacy-settings>Cookie/Privacy Settings</button></p></nav><p>Built By <a href="https://rivastrategies.com/" target="_blank" rel="nofollow noopener noreferrer">Riva Strategies</a></p></div></footer>
+  <script src="/service-request.js?v=20261225-campaign"></script>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var service = (params.get('service') || '').toLowerCase();
       var map = { weekly: 'Weekly pool service', green: 'Green-to-clean', repair: 'Equipment repair' };
       var value = map[service];
-      if (!value) return;
-      var input = document.querySelector('input[name="service"][value="' + value + '"]');
-      if (input) input.checked = true;
+      if (value) {
+        var input = document.querySelector('input[name="service"][value="' + value + '"]');
+        if (input) input.checked = true;
+      }
+      var sizeMap = { small: 'Up To 12,000 Gallons', medium: '12,001 To 20,000 Gallons', large: '20,001 To 30,000 Gallons', xlarge: 'More Than 30,000 Gallons' };
+      var conditionMap = { clear: 'Clear And Usable', cloudy: 'Cloudy Or Dull', green: 'Green Or Unusable' };
+      var bits = [];
+      if (sizeMap[params.get('size')]) bits.push('Pool size: ' + sizeMap[params.get('size')]);
+      if (conditionMap[params.get('condition')]) bits.push('Pool condition: ' + conditionMap[params.get('condition')]);
+      if (params.get('estimate')) bits.push('Planning estimate: ' + params.get('estimate'));
+      if (bits.length) {
+        bits.push('This planning estimate is pending on-site water and equipment inspection and is not a binding quote.');
+        var message = document.getElementById('message');
+        if (message && !message.value) message.value = bits.join('\n');
+      }
     })();
   </script>
 </body>
