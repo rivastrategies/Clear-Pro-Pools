@@ -325,11 +325,11 @@ p {
 .hero-copy {
   position: relative;
   z-index: 1;
-  padding: 120px 0 48px;
+  padding: 120px 0 clamp(132px, 16vh, 176px);
 }
 
 body:has(#cpp-privacy:not([hidden])) .hero-copy {
-  padding-bottom: 148px;
+  padding-bottom: clamp(160px, 20vh, 196px);
 }
 
 body:has(#cpp-privacy:not([hidden])) .hero-home {
@@ -1131,7 +1131,7 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   }
 
   .hero-copy {
-    padding: 96px 0 36px;
+    padding: 96px 0 184px;
   }
 
   body:has(#cpp-privacy:not([hidden])) .hero-copy {
