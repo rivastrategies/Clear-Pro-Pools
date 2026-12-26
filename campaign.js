@@ -81,6 +81,7 @@
     if (!id && isRecurringService(selectedService())) id = DEFAULT_ID;
     field.value = id || '';
     window.cppCampaign.id = field.value;
+    // Never write campaign data into the customer notes field.
   }
 
   function decorateLinks() {

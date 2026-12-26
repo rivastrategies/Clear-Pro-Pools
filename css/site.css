@@ -9,7 +9,7 @@
   --amber: #FFB020;
   --amber: oklch(0.81 0.165 78);
   --amber-ink: #13202B;
-  --line: rgba(31, 46, 61, 0.14);
+  --line: rgb(0 0 0 / 0.12);
   --line-dark: rgba(220, 238, 239, 0.16);
   --paper: #F4FAFA;
   --header-h: 72px;
@@ -318,8 +318,8 @@ p {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(19, 32, 43, 0.82) 0%, rgba(19, 32, 43, 0.58) 42%, rgba(19, 32, 43, 0.22) 100%),
-    linear-gradient(180deg, rgba(19, 32, 43, 0.28) 0%, rgba(19, 32, 43, 0.18) 40%, rgba(19, 32, 43, 0.72) 100%);
+    linear-gradient(90deg, rgba(19, 32, 43, 0.70) 0%, rgba(19, 32, 43, 0.42) 40%, rgba(19, 32, 43, 0.10) 74%, rgba(19, 32, 43, 0.04) 100%),
+    linear-gradient(180deg, rgba(19, 32, 43, 0.14) 0%, rgba(19, 32, 43, 0.10) 42%, rgba(19, 32, 43, 0.48) 100%);
 }
 
 .hero-copy {
@@ -339,6 +339,7 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
 .hero-home h1,
 .hero-home .lede {
   color: var(--mist-clean);
+  text-shadow: 0 1px 2px rgba(19, 32, 43, 0.55), 0 8px 24px rgba(19, 32, 43, 0.35);
 }
 
 .hero-home .lede {
@@ -468,10 +469,11 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   align-items: center;
   text-decoration: none;
   color: inherit;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--mist-clean);
+  padding: 0 0 28px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .service-row:nth-child(even) {
@@ -483,7 +485,7 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
 }
 
 .service-photo {
-  border-radius: calc(var(--radius-lg) - 10px);
+  border-radius: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--slate);
@@ -594,10 +596,11 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
 }
 
 .review {
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--mist-clean);
+  padding: 0 0 22px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .review p {
@@ -666,10 +669,11 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   display: inline-flex;
   align-items: center;
   min-height: 42px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--mist-clean);
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
   text-decoration: none;
   font-weight: 500;
 }
@@ -680,9 +684,10 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
 }
 
 .faq-item {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--mist-clean);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .faq-item summary {
@@ -732,10 +737,11 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
 .legal-article,
 .content-card,
 .calculator-card {
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--mist-clean);
+  padding: 8px 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .prose h2,
@@ -1047,6 +1053,80 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   padding: 0;
   text-align: left;
   justify-self: start;
+}
+
+.case-study,
+.owner-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.case-study .compare-wrap {
+  max-width: none;
+}
+
+.owner-photo img,
+.case-study img {
+  width: 100%;
+  height: auto;
+}
+
+.owner-photo {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.owner-intro h2,
+.case-study h2 {
+  margin-bottom: 12px;
+}
+
+.owner-intro .section-copy + .section-copy,
+.case-study .section-copy + .section-copy {
+  margin-top: 12px;
+}
+
+.pull-quote {
+  margin: 0 0 36px;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pull-quote p {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--slate);
+}
+
+.pull-quote footer {
+  margin-top: 16px;
+  color: var(--slate-muted);
+  font-weight: 500;
+}
+
+.price-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--slate-muted);
+}
+
+@media (max-width: 980px) {
+  .case-study,
+  .owner-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .pull-quote p {
+    max-width: none;
+  }
 }
 
 @keyframes hero-drift {

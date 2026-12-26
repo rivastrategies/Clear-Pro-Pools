@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="IPYSkdblYdfrUR_N-191WooXwvFe0DrGWl4W_M4LBL0">
   <script src="/tracking.js?v=20261226-recon1"></script>
-  <script src="/campaign.js?v=20261226-flagship"></script>
+  <script src="/campaign.js?v=20261226-design1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pool Service Estimate Calculator | Clear Pro Pools</title>
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=20261226-recon1">
+  <link rel="stylesheet" href="/css/site.css?v=20261226-design2">
   
   <script type="application/ld+json">
 {
@@ -240,31 +240,46 @@
     <section class="page-hero">
       <div class="shell">
         <h1>Weekly Pool Service And Green To Clean Estimate Calculator</h1>
-        <p class="lede">Choose pool size, service type, and water condition. Clear Pro Pools shows a planning range in under a minute. The figure is not a binding quote.</p>
+        <p class="lede">Choose the pool size and the work you need. Clear Pro Pools shows Jonathan Waggoner's verified planning rates. The figure is not a binding quote.</p>
       </div>
     </section>
     <section class="band band-clean"><div class="shell">
       <article class="calculator-card">
-        <h2>Three Inputs, One Planning Range</h2>
-        <p class="calculator-lead">This calculator is for planning only. Clear Pro Pools confirms any price after an on-site water and equipment inspection.</p>
+        <h2>Jonathan's Verified Planning Rates</h2>
+        <p class="calculator-lead">This calculator is for planning only. Clear Pro Pools confirms any price after an on-site water and equipment inspection. Weekly service is billed flat every 4 weeks by card, ACH, or Zelle, due in 5 days, with a $25 late fee after 5 days.</p>
         <form id="estimate-form" class="calculator-form">
           <fieldset>
             <legend>Pool Size / Gallons</legend>
-            <label class="choice"><input type="radio" name="pool_size" value="small" required> Up To 12,000 Gallons</label>
-            <label class="choice"><input type="radio" name="pool_size" value="medium"> 12,001 To 20,000 Gallons</label>
-            <label class="choice"><input type="radio" name="pool_size" value="large"> 20,001 To 30,000 Gallons</label>
-            <label class="choice"><input type="radio" name="pool_size" value="xlarge"> More Than 30,000 Gallons</label>
+            <label class="choice"><input type="radio" name="pool_size" value="under12" required> Under 12,000 Gallons</label>
+            <label class="choice"><input type="radio" name="pool_size" value="s12_20"> 12,000 To 20,000 Gallons</label>
+            <label class="choice"><input type="radio" name="pool_size" value="s20_26"> 20,000 To 26,000 Gallons</label>
+            <label class="choice"><input type="radio" name="pool_size" value="s26_32"> 26,000 To 32,000 Gallons</label>
+            <label class="choice"><input type="radio" name="pool_size" value="s32plus"> 32,000 Gallons And Up</label>
           </fieldset>
           <fieldset>
             <legend>Service Type</legend>
             <label class="choice"><input type="radio" name="service_type" value="weekly" required> Weekly Pool Service</label>
             <label class="choice"><input type="radio" name="service_type" value="green"> Green To Clean Recovery</label>
           </fieldset>
-          <fieldset>
-            <legend>Pool Condition / Water Clarity</legend>
-            <label class="choice"><input type="radio" name="pool_condition" value="clear" required> Clear And Usable</label>
-            <label class="choice"><input type="radio" name="pool_condition" value="cloudy"> Cloudy Or Dull</label>
-            <label class="choice"><input type="radio" name="pool_condition" value="green"> Green Or Unusable</label>
+          <fieldset id="weekly-options">
+            <legend>Weekly Package</legend>
+            <label class="choice"><input type="radio" name="package" value="basic" required> Basic</label>
+            <label class="choice"><input type="radio" name="package" value="plus"> Plus</label>
+            <label class="choice"><input type="radio" name="package" value="premium"> Premium</label>
+          </fieldset>
+          <fieldset id="weekly-site">
+            <legend>Site Conditions</legend>
+            <label class="choice"><input type="radio" name="debris" value="standard" required> Standard Debris</label>
+            <label class="choice"><input type="radio" name="debris" value="heavy"> Heavy Trees Or Plant Debris</label>
+            <label class="choice"><input type="radio" name="distance" value="local" required> Within The Local Route</label>
+            <label class="choice"><input type="radio" name="distance" value="extended"> Outside 20 Miles Or Extended Coastal Distance</label>
+          </fieldset>
+          <fieldset id="green-options" hidden>
+            <legend>Recovery Path</legend>
+            <label class="choice"><input type="radio" name="recovery" value="chemical"> Cloudy Or Light Algae Recovery</label>
+            <label class="choice"><input type="radio" name="recovery" value="drain"> Full Drain And Restart</label>
+            <label class="choice"><input type="radio" name="drain_size" value="under22"> Drain Pool Under 22,000 Gallons</label>
+            <label class="choice"><input type="radio" name="drain_size" value="over22"> Drain Pool 22,000 Gallons And Up</label>
           </fieldset>
           <button class="button button-primary calculator-submit" type="submit">Show Planning Estimate</button>
         </form>
@@ -286,6 +301,13 @@
     <section class="band"><div class="shell"><article class="prose">
       <h2>How To Use This Planning Range</h2>
       <p>Weekly Pool Service is ongoing care meant to keep water clear and pool systems running. Green To Clean is the recovery visit for a pool that has turned green and needs a reset back to usable condition.</p>
+      <div class="price-notes">
+        <p>Basic weekly rates: under 12,000 gallons $230, including phosphate and metals treatments; 12,000 to 20,000 gallons $230; 20,000 to 26,000 gallons $245; 26,000 to 32,000 gallons $265. Pools 32,000 gallons and up need a custom quote after visual inspection, with a $285 Basic floor.</p>
+        <p>Plus adds $15 on pools 12,000 gallons and up, and is already included under 12,000 gallons. Premium adds $55 over Basic and includes 3 filter washes per year as needed.</p>
+        <p>Heavy tree or plant debris can add a modest monthly adjustment. Extended coastal distance, including 99th Street and farther on Galveston Island and Sunset Cove, is a location adjustment. Jonathan's reference for that Basic rate is about $325.</p>
+        <p>Cloudy or light algae recovery starts at $450, and most recoveries are $750 minimum. A full drain and restart is $1,800 minimum under 22,000 gallons and $2,250 minimum at 22,000 gallons and up. That drain path includes drain, pressure wash, chemical wash, the homeowner's water to fill, and full start-up with properly operating equipment. It excludes part replacement.</p>
+        <p>Standalone filter cleans, outside Premium: cartridge $185 on route or $235 off route; DE $275 on route or $365 off route.</p>
+      </div>
       <p>If the water is already green, start with <a href="/green-to-clean/">Green To Clean</a>. If the pool is usable and you want recurring care, start with <a href="/weekly-pool-service/">Weekly Pool Service</a>. Call (281) 824-5239 or send a request with the selected scope. Clear Pro Pools follows up after reviewing the pool.</p>
     </article></div></section>
   </main>
@@ -334,7 +356,7 @@
       </a>
     </div>
   </footer>
-  <script src="/site.js?v=20261226-flagship2"></script>
-  <script src="/pool-service-calculator/calculator.js?v=20261226-flagship"></script>
+  <script src="/site.js?v=20261226-design1"></script>
+  <script src="/pool-service-calculator/calculator.js?v=20261226-design2"></script>
 </body>
 </html>

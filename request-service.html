@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="IPYSkdblYdfrUR_N-191WooXwvFe0DrGWl4W_M4LBL0">
   <script src="/tracking.js?v=20261226-recon1"></script>
-  <script src="/campaign.js?v=20261226-flagship"></script>
+  <script src="/campaign.js?v=20261226-design1"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Request Pool Service | Clear Pro Pools</title>
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=20261226-recon1">
+  <link rel="stylesheet" href="/css/site.css?v=20261226-design2">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com https://tracker.metricool.com https://www.facebook.com https://facebook.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.callrail.com https://js.callrail.com https://tracker.metricool.com https://connect.facebook.net; connect-src https://formspree.io https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com/g/collect https://www.google.com/measurement/conversion https://stats.g.doubleclick.net/g/collect https://www.googletagmanager.com https://*.callrail.com https://*.calltrk.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.google.com https://maps.google.com; form-action https://formspree.io; base-uri 'none'">
   <script type="application/ld+json">
 {
@@ -382,7 +382,7 @@
       </a>
     </div>
   </footer>
-  <script src="/site.js?v=20261226-flagship2"></script>
+  <script src="/site.js?v=20261226-design1"></script>
   <script src="/service-request.js?v=20261226-flagship"></script>
   <script>
     (function () {
@@ -394,7 +394,7 @@
         var input = document.querySelector('input[name="service"][value="' + value + '"]');
         if (input) input.checked = true;
       }
-      var sizeMap = { small: 'Up To 12,000 Gallons', medium: '12,001 To 20,000 Gallons', large: '20,001 To 30,000 Gallons', xlarge: 'More Than 30,000 Gallons' };
+      var sizeMap = { under12: 'Under 12,000 Gallons', s12_20: '12,000 To 20,000 Gallons', s20_26: '20,000 To 26,000 Gallons', s26_32: '26,000 To 32,000 Gallons', s32plus: '32,000 Gallons And Up', small: 'Up To 12,000 Gallons', medium: '12,001 To 20,000 Gallons', large: '20,001 To 30,000 Gallons', xlarge: 'More Than 30,000 Gallons' };
       var conditionMap = { clear: 'Clear And Usable', cloudy: 'Cloudy Or Dull', green: 'Green Or Unusable' };
       var bits = [];
       if (sizeMap[params.get('size')]) bits.push('Pool size: ' + sizeMap[params.get('size')]);
