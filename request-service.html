@@ -279,6 +279,7 @@
                 <label><input type="radio" name="contact_preference" value="Text message"> Text Message</label>
               </div>
             </fieldset>
+            <div class="field" id="scope-summary-field" hidden><label for="scope-summary">Scope Summary (Optional)</label><textarea id="scope-summary" name="scope_summary" maxlength="3000" placeholder="Calculator scope will appear here. You can edit it before sending."></textarea></div>
             <div class="field"><label for="message">Anything Else We Should Know? (Optional)</label><textarea id="message" name="message" maxlength="3000" placeholder="Tell us what is going on with your pool."></textarea></div>
             <p class="privacy" id="privacy">Your details are sent securely through Formspree to Clear Pro Pools so we can respond to your request. Please do not include payment information. <a href="/privacy.html">Privacy Policy</a>.</p>
             <p id="form-status" class="request-status" role="alert" tabindex="-1" hidden></p>
@@ -383,7 +384,7 @@
     </div>
   </footer>
   <script src="/site.js?v=20261226-design1"></script>
-  <script src="/service-request.js?v=20261226-flagship"></script>
+  <script src="/service-request.js?v=20261227-gate1"></script>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
@@ -395,15 +396,29 @@
         if (input) input.checked = true;
       }
       var sizeMap = { under12: 'Under 12,000 Gallons', s12_20: '12,000 To 20,000 Gallons', s20_26: '20,000 To 26,000 Gallons', s26_32: '26,000 To 32,000 Gallons', s32plus: '32,000 Gallons And Up', small: 'Up To 12,000 Gallons', medium: '12,001 To 20,000 Gallons', large: '20,001 To 30,000 Gallons', xlarge: 'More Than 30,000 Gallons' };
-      var conditionMap = { clear: 'Clear And Usable', cloudy: 'Cloudy Or Dull', green: 'Green Or Unusable' };
+      var recoveryMap = { chemical: 'Green To Clean chemical recovery', 'full-drain': 'Full Drain And Restart' };
+      var packageMap = { basic: 'Basic', plus: 'Plus', premium: 'Premium' };
+      var debrisMap = { standard: 'Standard debris', heavy: 'Heavy trees or plant debris' };
+      var distanceMap = { local: 'Within the local route', extended: 'Outside 20 miles or extended coastal distance' };
+      var drainMap = { under22: 'Under 22,000 Gallons', over22: '22,000 Gallons And Up' };
       var bits = [];
+      if (recoveryMap[params.get('recovery')]) bits.push('Recovery type: ' + recoveryMap[params.get('recovery')]);
+      if (packageMap[params.get('package')]) bits.push('Weekly package: ' + packageMap[params.get('package')]);
       if (sizeMap[params.get('size')]) bits.push('Pool size: ' + sizeMap[params.get('size')]);
-      if (conditionMap[params.get('condition')]) bits.push('Pool condition: ' + conditionMap[params.get('condition')]);
+      if (drainMap[params.get('drain')]) bits.push('Drain size band: ' + drainMap[params.get('drain')]);
+      if (debrisMap[params.get('debris')]) bits.push('Debris or tree load: ' + debrisMap[params.get('debris')]);
+      if (distanceMap[params.get('distance')]) bits.push('Route distance: ' + distanceMap[params.get('distance')]);
+      if (params.get('review') === 'inspection') bits.push('Manual review: on-site inspection required before a confirmed price.');
       if (params.get('estimate')) bits.push('Planning estimate: ' + params.get('estimate'));
+      var campaignId = params.get('cid') || '';
+      if (!campaignId && window.cppCampaign && typeof window.cppCampaign.current === 'function') campaignId = window.cppCampaign.current() || '';
+      if (campaignId) bits.push('Campaign ID: ' + campaignId);
       if (bits.length) {
         bits.push('This planning estimate is pending on-site water and equipment inspection and is not a binding quote.');
-        var message = document.getElementById('message');
-        if (message && !message.value) message.value = bits.join('\n');
+        var scope = document.getElementById('scope-summary');
+        var scopeField = document.getElementById('scope-summary-field');
+        if (scopeField) scopeField.hidden = false;
+        if (scope && !scope.value) scope.value = bits.join('\n');
       }
     })();
   </script>

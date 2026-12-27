@@ -239,14 +239,14 @@
     </ol></nav></div></div>
     <section class="page-hero">
       <div class="shell">
-        <h1>Weekly Pool Service And Green To Clean Estimate Calculator</h1>
+        <h1>Estimate Service Cost</h1>
         <p class="lede">Choose the pool size and the work you need. Clear Pro Pools shows Jonathan Waggoner's verified planning rates. The figure is not a binding quote.</p>
       </div>
     </section>
     <section class="band band-clean"><div class="shell">
       <article class="calculator-card">
         <h2>Jonathan's Verified Planning Rates</h2>
-        <p class="calculator-lead">This calculator is for planning only. Clear Pro Pools confirms any price after an on-site water and equipment inspection. Weekly service is billed flat every 4 weeks by card, ACH, or Zelle, due in 5 days, with a $25 late fee after 5 days.</p>
+        <p class="calculator-lead">This calculator is for planning only. Clear Pro Pools confirms any price after an on-site water and equipment inspection. Weekly service is billed flat every four weeks by card, ACH, or Zelle, due in 5 days, with a $25 late fee after 5 days.</p>
         <form id="estimate-form" class="calculator-form">
           <fieldset>
             <legend>Pool Size / Gallons</legend>
@@ -278,13 +278,16 @@
             <legend>Recovery Path</legend>
             <label class="choice"><input type="radio" name="recovery" value="chemical"> Cloudy Or Light Algae Recovery</label>
             <label class="choice"><input type="radio" name="recovery" value="drain"> Full Drain And Restart</label>
-            <label class="choice"><input type="radio" name="drain_size" value="under22"> Drain Pool Under 22,000 Gallons</label>
-            <label class="choice"><input type="radio" name="drain_size" value="over22"> Drain Pool 22,000 Gallons And Up</label>
+            <div id="drain-band" hidden>
+              <p class="calculator-lead" id="drain-band-note">Drain And Restart uses the pool size selected above. The 22,000 gallon line sets the minimum.</p>
+              <label class="choice" id="drain-under-choice"><input type="radio" name="drain_size" value="under22"> Under 22,000 Gallons</label>
+              <label class="choice" id="drain-over-choice"><input type="radio" name="drain_size" value="over22"> 22,000 Gallons And Up</label>
+            </div>
           </fieldset>
-          <button class="button button-primary calculator-submit" type="submit">Show Planning Estimate</button>
+          <button class="button button-primary calculator-submit" type="submit">Estimate Service Cost</button>
         </form>
         <div id="estimate-result" class="estimate-result" tabindex="-1" hidden>
-          <p class="estimate-kicker" id="estimate-label">Estimated Monthly Planning Range</p>
+          <p class="estimate-kicker" id="estimate-label">Planning Rate Every Four Weeks</p>
           <p class="estimate-range" id="estimate-range"></p>
           <p class="estimate-note">Planning estimate pending on-site water and equipment inspection. This is not a binding quote, and it is not a confirmed appointment.</p>
           <label class="estimate-summary-label" for="estimate-summary">Shareable Summary</label>
@@ -304,7 +307,7 @@
       <div class="price-notes">
         <p>Basic weekly rates: under 12,000 gallons $230, including phosphate and metals treatments; 12,000 to 20,000 gallons $230; 20,000 to 26,000 gallons $245; 26,000 to 32,000 gallons $265. Pools 32,000 gallons and up need a custom quote after visual inspection, with a $285 Basic floor.</p>
         <p>Plus adds $15 on pools 12,000 gallons and up, and is already included under 12,000 gallons. Premium adds $55 over Basic and includes 3 filter washes per year as needed.</p>
-        <p>Heavy tree or plant debris can add a modest monthly adjustment. Extended coastal distance, including 99th Street and farther on Galveston Island and Sunset Cove, is a location adjustment. Jonathan's reference for that Basic rate is about $325.</p>
+        <p>Heavy tree or plant debris, and extended coastal distance, need an on-site inspection before Clear Pro Pools confirms the every-four-weeks rate. Those jobs go to manual review. They are not given an automatic add-on.</p>
         <p>Cloudy or light algae recovery starts at $450, and most recoveries are $750 minimum. A full drain and restart is $1,800 minimum under 22,000 gallons and $2,250 minimum at 22,000 gallons and up. That drain path includes drain, pressure wash, chemical wash, the homeowner's water to fill, and full start-up with properly operating equipment. It excludes part replacement.</p>
         <p>Standalone filter cleans, outside Premium: cartridge $185 on route or $235 off route; DE $275 on route or $365 off route.</p>
       </div>
@@ -357,6 +360,6 @@
     </div>
   </footer>
   <script src="/site.js?v=20261226-design1"></script>
-  <script src="/pool-service-calculator/calculator.js?v=20261226-design2"></script>
+  <script src="/pool-service-calculator/calculator.js?v=20261227-gate1"></script>
 </body>
 </html>
