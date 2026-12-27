@@ -68,6 +68,7 @@
       'Phone: ' + values.get('phone'), 'Email: ' + (values.get('email') || 'Not provided'),
       'Pool ZIP code: ' + values.get('service_zip'), 'Preferred follow-up: ' + values.get('contact_preference'),
       'Campaign ID: ' + (values.get('campaign_id') || 'Not provided'), '',
+      'Scope summary:', values.get('scope_summary') || 'None provided', '',
       'Additional details:', values.get('message') || 'None provided'
     ].join('\r\n');
     document.getElementById('email-draft').href = 'mailto:clearpropoolsllc@gmail.com?subject=' + encodeURIComponent('Pool service request: ' + values.get('service')) + '&body=' + encodeURIComponent(body);

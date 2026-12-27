@@ -162,8 +162,10 @@
     if (!document.body) return;
     if (!panel || panel.hidden) {
       document.body.style.paddingBottom = '';
+      document.body.classList.remove('cpp-consent-open');
       return;
     }
+    document.body.classList.add('cpp-consent-open');
     document.body.style.paddingBottom = (panel.offsetHeight + 28) + 'px';
   }
   window.cppPrivacy = {
@@ -171,7 +173,8 @@
       if (!panel) return;
       panel.hidden = false;
       syncBannerSpace();
-      panel.querySelector('h2').focus();
+      var title = panel.querySelector('h2');
+      if (title) title.focus();
     },
     choose: function (value) {
       if (value !== 'granted' && value !== 'denied') return;
@@ -207,7 +210,7 @@
   start();
   ready(function () {
     var style = document.createElement('style');
-    style.textContent = '#cpp-privacy{position:fixed;z-index:10000;bottom:18px;left:18px;right:18px;max-width:680px;margin:auto;padding:22px;background:#fff;color:#182b45;border:1px solid #c7d3e2;border-top:4px solid #efb13f;border-radius:12px;box-shadow:0 8px 35px #11284f35;font:14px/1.5 "Segoe UI",Arial,sans-serif;max-height:80vh;overflow:auto}#cpp-privacy[hidden]{display:none!important}#cpp-privacy h2{font-size:20px;margin:0 0 8px;color:#11284f}#cpp-privacy h2:focus{outline:3px solid #efb13f;outline-offset:3px}#cpp-privacy p{margin:0 0 14px}#cpp-privacy a{color:#19386f;text-decoration:underline}#cpp-privacy .choices{display:flex;gap:12px;flex-wrap:wrap}#cpp-privacy .choices button{flex:1 1 160px;min-width:160px;min-height:44px;border:1px solid #19386f;border-radius:7px;background:#fff;color:#19386f;font:600 14px/1.4 "Segoe UI",Arial,sans-serif;padding:11px 15px;cursor:pointer;text-align:center}#cpp-privacy button:focus-visible,#cpp-privacy a:focus-visible{outline:3px solid #efb13f;outline-offset:3px}#cpp-privacy button:disabled{opacity:.55;cursor:default}.cpp-privacy-settings{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:4px}.cpp-privacy-settings:focus-visible{outline:3px solid #efb13f;outline-offset:3px}';
+    style.textContent = '#cpp-privacy{position:fixed;z-index:10000;left:10px;right:10px;bottom:8px;max-width:1080px;margin:0 auto;padding:8px 12px;background:#F4FAFA;color:#1F2E3D;border:1px solid rgba(31,46,61,.14);border-radius:12px;box-shadow:0 8px 22px rgba(19,32,43,.14);font:13px/1.4 Inter,"Segoe UI",sans-serif}#cpp-privacy[hidden]{display:none!important}#cpp-privacy .cpp-privacy-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}#cpp-privacy h2{font:500 14px/1.2 "Plus Jakarta Sans",sans-serif;margin:0 0 2px;color:#1F2E3D;letter-spacing:-.03em}#cpp-privacy h2:focus{outline:3px solid #FFB020;outline-offset:3px}#cpp-privacy p{margin:0;max-width:68ch}#cpp-privacy a{color:#1F2E3D;text-decoration:underline}#cpp-privacy .choices{display:flex;gap:8px;flex-wrap:wrap}#cpp-privacy .choices button{min-width:96px;min-height:44px;border:1px solid rgba(31,46,61,.14);border-radius:999px;background:#fff;color:#1F2E3D;font:600 13px/1.2 Inter,sans-serif;padding:8px 14px;cursor:pointer}#cpp-privacy .choices button[data-choice="granted"]{background:#FFB020;border-color:#FFB020;color:#13202B}#cpp-privacy button:focus-visible,#cpp-privacy a:focus-visible{outline:3px solid #FFB020;outline-offset:3px}#cpp-privacy button:disabled{opacity:.55;cursor:default}.cpp-privacy-settings{border:0;background:none;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:4px}.cpp-privacy-settings:focus-visible{outline:3px solid #FFB020;outline-offset:3px}';
     document.head.appendChild(style);
     panel = document.createElement('section');
     panel.id = 'cpp-privacy';
@@ -216,9 +219,9 @@
     panel.setAttribute('aria-labelledby', 'cpp-privacy-title');
     panel.setAttribute('aria-describedby', 'cpp-privacy-copy');
     panel.hidden = choice !== null;
-    panel.innerHTML = '<h2 id="cpp-privacy-title" tabindex="-1">Your Privacy Choices</h2><p id="cpp-privacy-copy">Allow Google Tag Manager, Google Analytics 4, CallRail, Metricool, and Meta Pixel to measure website visits, calls, and ad results? Google Analytics 4, CallRail, and Meta Pixel can use cookies and similar tools and can link your website visit to a call and its marketing source. Metricool does not set a cookie. Calling and requesting service work either way. <a href="/privacy.html">Privacy Policy</a>.</p>' +
+    panel.innerHTML = '<div class="cpp-privacy-bar"><div><h2 id="cpp-privacy-title" tabindex="-1">Cookie Choices</h2><p id="cpp-privacy-copy">Optional measurement stays off until you choose Accept. Calling and requesting service work either way. <a href="/privacy.html">Privacy Policy</a>.</p>' +
       (privacySignal ? '<p>Your browser\'s Global Privacy Control signal is on. Optional measurement is disabled.</p>' : '') +
-      '<div class="choices"><button type="button" class="cpp-choice" data-choice="denied">Decline</button><button type="button" class="cpp-choice" data-choice="granted"' + (privacySignal ? ' disabled aria-disabled="true"' : '') + '>Accept</button></div><p style="font-size:12px;margin:12px 0 0">You can change this in Cookie/Privacy Settings. Declining after accepting reloads this page; copy any unsent request first.</p>';
+      '</div><div class="choices"><button type="button" class="cpp-choice" data-choice="denied">Decline</button><button type="button" class="cpp-choice" data-choice="granted"' + (privacySignal ? ' disabled aria-disabled="true"' : '') + '>Accept</button></div></div>';
     document.body.appendChild(panel);
     document.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape' || panel.hidden) return;
