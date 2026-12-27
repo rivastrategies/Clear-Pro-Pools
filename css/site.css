@@ -289,9 +289,9 @@ p {
 
 .hero-home {
   position: relative;
-  min-height: 100dvh;
+  min-height: 490px;
   display: grid;
-  align-items: end;
+  place-items: center;
   color: var(--mist-clean);
   overflow: hidden;
   background: var(--slate-deep);
@@ -318,22 +318,15 @@ p {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(19, 32, 43, 0.78) 0%, rgba(19, 32, 43, 0.70) 52%, rgba(19, 32, 43, 0.60) 80%, rgba(19, 32, 43, 0.30) 94%, rgba(19, 32, 43, 0.10) 100%),
-    linear-gradient(180deg, rgba(19, 32, 43, 0.00) 0%, rgba(19, 32, 43, 0.00) 26%, rgba(19, 32, 43, 0.30) 50%, rgba(19, 32, 43, 0.60) 76%, rgba(19, 32, 43, 0.72) 100%);
+    radial-gradient(ellipse 78% 72% at 50% 50%, rgba(19, 32, 43, 0.74) 0%, rgba(19, 32, 43, 0.60) 50%, rgba(19, 32, 43, 0.30) 78%, rgba(19, 32, 43, 0.10) 100%),
+    linear-gradient(180deg, rgba(19, 32, 43, 0.10) 0%, rgba(19, 32, 43, 0.04) 40%, rgba(19, 32, 43, 0.14) 100%);
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
-  padding: 120px 0 clamp(132px, 16vh, 176px);
-}
-
-body:has(#cpp-privacy:not([hidden])) .hero-copy {
-  padding-bottom: clamp(188px, 24vh, 228px);
-}
-
-body:has(#cpp-privacy:not([hidden])) .hero-home {
-  min-height: 100dvh;
+  padding: 36px 0;
+  text-align: center;
 }
 
 .hero-home h1,
@@ -342,9 +335,16 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   text-shadow: 0 1px 2px rgba(19, 32, 43, 0.55), 0 8px 24px rgba(19, 32, 43, 0.35);
 }
 
+.hero-home h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
 .hero-home .lede {
   margin-top: 18px;
-  max-width: 46ch;
+  margin-inline: auto;
+  max-width: 56ch;
   font-size: 1.08rem;
   color: var(--mist-clean);
 }
@@ -352,6 +352,48 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
 .hero-actions {
   margin-top: 28px;
   display: flex;
+  justify-content: center;
+}
+
+.hero-pillars {
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 28px 0;
+}
+
+.hero-pillar {
+  padding: 0 28px;
+}
+
+.hero-pillar:first-child {
+  padding-left: 0;
+}
+
+.hero-pillar:last-child {
+  padding-right: 0;
+}
+
+.hero-pillar + .hero-pillar {
+  border-left: 1px solid var(--line);
+}
+
+.hero-pillars h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero-pillars p {
+  margin: 0;
+  color: var(--slate-muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
 
 .control-dock {
@@ -1216,17 +1258,7 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   }
 
   .hero-copy {
-    padding: 96px 0 184px;
-  }
-
-  .hero-scrim {
-    background:
-      linear-gradient(180deg, rgba(19, 32, 43, 0.02) 0%, rgba(19, 32, 43, 0.06) 26%, rgba(19, 32, 43, 0.42) 48%, rgba(19, 32, 43, 0.68) 70%, rgba(19, 32, 43, 0.78) 100%),
-      linear-gradient(90deg, rgba(19, 32, 43, 0.52) 0%, rgba(19, 32, 43, 0.44) 68%, rgba(19, 32, 43, 0.34) 100%);
-  }
-
-  body:has(#cpp-privacy:not([hidden])) .hero-copy {
-    padding-bottom: 268px;
+    padding: 28px 0;
   }
 
   .control-dock {
@@ -1241,6 +1273,34 @@ body:has(#cpp-privacy:not([hidden])) .hero-home {
   .fields,
   .services-pick {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-home {
+    min-height: 440px;
+  }
+
+  .hero-scrim {
+    background:
+      radial-gradient(ellipse 96% 82% at 50% 52%, rgba(19, 32, 43, 0.74) 0%, rgba(19, 32, 43, 0.62) 54%, rgba(19, 32, 43, 0.36) 84%, rgba(19, 32, 43, 0.16) 100%),
+      linear-gradient(180deg, rgba(19, 32, 43, 0.08) 0%, rgba(19, 32, 43, 0.10) 100%);
+  }
+
+  .hero-pillar-grid {
+    grid-template-columns: 1fr;
+    padding: 8px 0 12px;
+  }
+
+  .hero-pillar,
+  .hero-pillar:first-child,
+  .hero-pillar:last-child {
+    padding: 18px 0;
+  }
+
+  .hero-pillar + .hero-pillar {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 }
 
