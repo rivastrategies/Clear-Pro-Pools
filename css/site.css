@@ -872,6 +872,46 @@ p {
   letter-spacing: -0.03em;
 }
 
+.estimate-fine-print {
+  margin: 16px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--slate);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.estimate-fine-print h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--slate);
+}
+
+.estimate-fine-print p,
+.estimate-fine-print li {
+  color: var(--slate);
+  font-size: 1rem;
+}
+
+.estimate-fine-print p + p,
+.estimate-fine-print ul {
+  margin-top: 10px;
+}
+
+.estimate-fine-print ul {
+  margin-bottom: 0;
+  padding-left: 1.2em;
+}
+
+.estimate-fine-print li + li {
+  margin-top: 4px;
+}
+
 .estimate-summary-label {
   display: block;
   margin: 16px 0 8px;

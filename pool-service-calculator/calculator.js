@@ -229,6 +229,7 @@
     lines.push(data.rangeLabel + ': ' + data.rangeText);
     lines.push(data.notes.filter(Boolean).join(' '));
     lines.push('This is a planning estimate pending on-site water and equipment inspection. It is not a binding quote.');
+    lines.push('Approximate planning estimate only. Final price confirmed after on-site inspection.');
     return lines.join('\n');
   }
 
